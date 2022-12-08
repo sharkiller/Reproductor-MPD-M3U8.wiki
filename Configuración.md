@@ -1,7 +1,3 @@
-# Configuración
-
-***
-
 ## Formato de servidores Widevine personalizados
 
 ```
