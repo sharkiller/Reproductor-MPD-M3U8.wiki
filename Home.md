@@ -5,3 +5,7 @@ Explicación de las opciones principales del reproductor.
 # [Parámetros de URL](https://github.com/sharkiller/Reproductor-MPD-M3U8/wiki/Parámetros-de-URL)
 
 Explicación de los parámetros de url que se pueden utilizar para reproducir los diferentes tipos de videos.
+
+# [Formato de Listas M3U](https://github.com/sharkiller/Reproductor-MPD-M3U8/wiki/Formato-del-M3U)
+
+Explicación del formato admitido en las listas M3U
