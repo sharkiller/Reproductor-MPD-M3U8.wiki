@@ -1,4 +1,17 @@
-## Formato de servidores Widevine personalizados
+# Opciones del Reproductor
+
+### Reproducir enlaces automáticamente
+Activar o desactivar la reproducción automática de enlaces .mdp / .m3u8 / .m3u
+
+### Detectar streams de baja latencia
+Activar o desactivar la reproducción de streams en vivo con bajo delay.
+
+### Lenguaje predeterminado de audio
+Elegir el idioma del canal de audio predeterminado. Esta función depende de que los canales tengan correctamente catalogado el idioma de la pista de audio.
+
+# Formato de servidores Widevine personalizados
+
+![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/29626af5-b03a-4897-a769-2b10e66bb66f)
 
 ```
 domain1.com>https://example1.com/widevine
@@ -28,7 +41,9 @@ Ya teniendo el RegEx personalizado y la URL del servidor de Widevine solo hay qu
 ***
 
 
-## Formato de la lista de ClearKeys personalizadas
+# Formato de la lista de ClearKeys personalizadas
+
+![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/25d03b0f-f08b-4bbe-be69-be990f02b0d7)
 
 El formato es simple. Es un Objeto JSON con infinitas entradas ClearKey de `"key_id":"key"`  
 
