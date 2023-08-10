@@ -40,3 +40,8 @@ La cadena es un Base64 de un regex que valide los dominios `dominio1.com|dominio
 
 No necesariamente el regex tiene que validar el dominio completo, puede ser solo una parte del dominio o solo unos caracteres del mismo. Pero hay que tener cuidado de que el filtro no sea lo suficientemente específico y que se le termine aplicando los headers customs dominios que uno no desea. Como utilizar `www` o `video` como filtros.
 
+# Título
+
+### Formato de parámetro: `&title={cadena en texto}`
+
+Ejemplo: `&title=Canal en vivo`
