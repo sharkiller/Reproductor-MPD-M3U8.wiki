@@ -22,10 +22,6 @@ https://dominio1.com/live/canal1/manifest.mpd
 Cuando el enlace del video no termina en un formato reconocido, como por ejemplo `.php` o carece de extensión, es necesario asignar el formato correcto del contenido.
 Valores admitidos: `mpd`, `m3u8`  
 
-## #KODIPROP:inputstream.adaptive.url_filter=
-RegEx del filtro de dominios al que se le aplicará los headers personalizados.
-Explicado mas en detalle en [Parámetros de URL](https://github.com/sharkiller/Reproductor-MPD-M3U8/wiki/Par%C3%A1metros-de-URL#filtro-de-url).
-
 ## #KODIPROP:inputstream.adaptive.stream_headers=
 Utilizado para listar los headers que uno desea modificar. Se puede usar múltiples veces para todos los headers necesarios.
 Formato `{header}={valor}`
