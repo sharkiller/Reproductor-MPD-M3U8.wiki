@@ -1,3 +1,5 @@
+Help translate the extension: https://crowdin.com/project/reproductor-mpd [![Crowdin](https://badges.crowdin.net/reproductor-mpd/localized.svg)](https://crowdin.com/project/reproductor-mpd)
+
 # [Configuración](https://github.com/sharkiller/Reproductor-MPD-M3U8/wiki/Configuración)
 
 Explicación de las opciones principales del reproductor. 
