@@ -6,7 +6,6 @@
 
 ```
 #KODIPROP:inputstream.adaptive.file_type=mpd
-#KODIPROP:inputstream.adaptive.url_filter=dominio1|dominio2.net
 #KODIPROP:inputstream.adaptive.stream_headers=origin=https://videoplayer.com
 #KODIPROP:inputstream.adaptive.stream_headers=referer=https://videoplayer.com/
 #KODIPROP:inputstream.adaptive.stream_headers=user-agent=Mi UserAgent Personalizado/137.0
