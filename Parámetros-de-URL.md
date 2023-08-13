@@ -29,3 +29,11 @@ Los headers más comunes a modificar son son `origin`, `referer`, `user-agent` o
 ### Formato de parámetro: `&title={cadena en texto}`
 
 Ejemplo: `&title=Canal en vivo`
+
+# Imágen
+
+### Formato de parámetro: `&image={cadena en base64}`
+
+Ejemplo: `&image=aHR0cHM6Ly9kb21pbmlvMS5uZXQvbG9nb3MvY2FuYWwxLnBuZw==`
+
+La cadena es un Base64 de la URL de la imagen del logo del canal o video.
