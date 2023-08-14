@@ -11,6 +11,9 @@
 #KODIPROP:inputstream.adaptive.stream_headers=user-agent=Mi UserAgent Personalizado/137.0
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=0123456789abcdef0123456789abcdef:fedcba9876543210fedcba9876543210
+#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
+#KODIPROP:inputstream.adaptive.license_key=https://miserver.com/widevine
+#KODIPROP:inputstream.adaptive.server_certificate=https://miserver.com/widevine/certificate
 #EXTVLCOPT:http-origin=https://videoplayer.com
 #EXTVLCOPT:http-referrer=https://videoplayer.com/
 #EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
@@ -29,7 +32,7 @@ Formato `{header}={valor}`
 Valores admitidos: `clearkey`, `org.w3.clearkey`, `widevine` y `com.widevine.alpha`
 
 ## #KODIPROP:inputstream.adaptive.license_key=
-### Para clearkey
+### Para Clearkey (`clearkey` y `org.w3.clearkey`)
 Formatos admitidos:
 
 `0123456789abcdef0123456789abcdef:fedcba9876543210fedcba9876543210`
@@ -42,8 +45,17 @@ Formatos admitidos:
 
 `http://servidor-de-clearkey.com/canal1.php` > URL que devuelve cualquiera de los formatos anteriores. 
 
-### Para widevine
-Url del servidor de Widevine
+### Para Widevine (`widevine` y `com.widevine.alpha`)
+
+URL del servidor de Widevine
+
+Ejemplo: `#KODIPROP:inputstream.adaptive.license_key=https://miserver.com/widevine`
+
+## #KODIPROP:inputstream.adaptive.server_certificate=
+
+Si el servidor de Widevine requiere una URL separada para obtener el certificado de encriptación se puede configurar con esta línea.
+
+Ejemplo: `#KODIPROP:inputstream.adaptive.server_certificate=https://miserver.com/widevine/certificate`
 
 ## #EXTVLCOPT:http-origin/referrer
 Solo como compatibilidad. Es preferible usar `#KODIPROP:inputstream.adaptive.stream_headers=`
