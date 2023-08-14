@@ -3,21 +3,21 @@
 ![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/97932264-affd-4d54-8806-56e45cdc6bde)
 
 # 🔴 Ejemplo con todas las opciones
-## 🟢 Clearkey
+## 🟡 Clearkey
 ```
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=0123456789abcdef0123456789abcdef:fedcba9876543210fedcba9876543210
 #EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
 https://dominio1.com/live/canal1/manifest.mpd
 ```
-## 🟢 Widevine
+## 🟡 Widevine
 ```
 #KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
 #KODIPROP:inputstream.adaptive.license_key=https://miserver.com/widevine
 #EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
 https://dominio1.com/live/canal1/manifest.mpd
 ```
-## 🟢 Widevine con certificado separado
+## 🟡 Widevine con certificado separado
 ```
 #KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
 #KODIPROP:inputstream.adaptive.license_key=https://miserver.com/widevine
@@ -25,7 +25,7 @@ https://dominio1.com/live/canal1/manifest.mpd
 #EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
 https://dominio1.com/live/canal1/manifest.mpd
 ```
-## 🟢 Headers personalizados
+## 🟡 Headers personalizados
 ```
 #KODIPROP:inputstream.adaptive.stream_headers=origin=https://videoplayer.com
 #KODIPROP:inputstream.adaptive.stream_headers=referer=https://videoplayer.com/
@@ -39,13 +39,13 @@ https://dominio1.com/live/canal1/manifest.mpd
 #EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
 https://dominio1.com/live/canal1/manifest.mpd
 ```
-## 🟢 Forzar formato del video
+## 🟡 Forzar formato del video
 ```
 #KODIPROP:inputstream.adaptive.file_type=mpd
 #EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
 https://dominio1.com/live/canal1.php
 ```
-## 🟢 Todas las opciones
+## 🟡 Todas las opciones
 ```
 #KODIPROP:inputstream.adaptive.stream_headers=origin=https://videoplayer.com
 #KODIPROP:inputstream.adaptive.stream_headers=referer=https://videoplayer.com/
