@@ -79,7 +79,20 @@ Formatos admitidos:
 
 `{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"}],"type":"temporary"}`
 
-`http://servidor-de-clearkey.com/canal1.php` > URL que devuelve cualquiera de los formatos anteriores. 
+También se soporta keys multiples:
+
+`{"0123456789abcdef0123456789abcdef":"fedcba9876543210fedcba9876543210", "fedcba9876543210fedcba9876543210":"0123456789abcdef0123456789abcdef"}`
+
+```
+{"keys":[
+    {"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},
+    {"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}
+],"type":"temporary"}
+```
+
+URL que devuelve cualquiera de los formatos anteriores:
+
+`http://servidor-de-clearkey.com/canal1.php`
 
 ### Para Widevine (`widevine` y `com.widevine.alpha`)
 
