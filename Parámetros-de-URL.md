@@ -14,6 +14,16 @@ Ejemplo: `&wv=aHR0cHM6Ly9taS1zZXJ2aWRvci5jb20vd2lkZXZpbmU=`
 
 La cadena es un Base64 de la url del servidor de licencia widevine `https://mi-servidor.com/widevine`
 
+# Certificado Widevine
+
+### Formato de parámetro: `&wvc={cadena en base64}`
+
+Ejemplo: `&wvc=aHR0cHM6Ly9taS1zZXJ2aWRvci5jb20vd2lkZXZpbmUvY2VydGlmaWNhZG8=`
+
+La cadena es un Base64 de la url del certificado de licencia widevine `https://mi-servidor.com/widevine/certificado`
+
+Algunos servidores widevine no permiten pedir el certificado en el mismo servicio, por lo que se requiere configurar la URL del certificado.
+
 # Headers personalizados
 
 ### Formato de parámetro: `&headers={cadena en Base64}`
