@@ -1,6 +1,6 @@
 # [🇺🇸 English](Home)
 * ## [Configuration](Configuration)
-* ## [URL Parameters](URL-parameter)
+* ## [URL Parameters](URL-parameters)
 * ## [M3U Format](M3U-format)
 
 # [🇪🇸 Español](Español)
