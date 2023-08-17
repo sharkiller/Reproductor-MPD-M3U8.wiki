@@ -74,29 +74,43 @@ Supported formats:
 `0123456789abcdef0123456789abcdef:fedcba9876543210fedcba9876543210`
 
 `"0123456789abcdef0123456789abcdef":"fedcba9876543210fedcba9876543210"`
-
-`{"0123456789abcdef0123456789abcdef":"fedcba9876543210fedcba9876543210"}`
-
-`{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"}],"type":"temporary"}`
-
+```JSON
+{"0123456789abcdef0123456789abcdef":"fedcba9876543210fedcba9876543210"}
+```
+```JSON
+{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"}],"type":"temporary"}
+```
 Multiple keys are also supported:
-
-`{"0123456789abcdef0123456789abcdef":"fedcba9876543210fedcba9876543210", "fedcba9876543210fedcba9876543210":"0123456789abcdef0123456789abcdef"}`
-
-`{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},{"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}],"type":"temporary"}`
-
+```JSON
+{
+    "0123456789abcdef0123456789abcdef":"fedcba9876543210fedcba9876543210", 
+    "fedcba9876543210fedcba9876543210":"0123456789abcdef0123456789abcdef"
+}
+```
+```JSON
+{"keys":[
+    {"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},
+    {"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}
+],"type":"temporary"}
+```
 URL that returns any of the above formats:
 
 `https://servidor-de-clearkey.com/channel1.php`
 
 If a valid format is not returned by the url then it make a `POST` to the same url with key ids data in [EME spec request format](https://w3c.github.io/encrypted-media/#clear-key-request-format):
-
-`{"kids":["ASNFZ4mrze8BI0VniavN7w","/ty6mHZUMhD+3LqYdlQyEA"],"type":"temporary"}`
-
+```JSON
+{"kids":[
+    "ASNFZ4mrze8BI0VniavN7w",
+    "/ty6mHZUMhD+3LqYdlQyEA"
+],"type":"temporary"}
+```
 That need to respond with a valid [EME spec license format](https://w3c.github.io/encrypted-media/#clear-key-license-format):
-
-`{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},{"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}],"type":"temporary"}`
-
+```JSON
+{"keys":[
+    {"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},
+    {"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}
+],"type":"temporary"}
+```
 ### 🔵 For Widevine (`widevine` y `com.widevine.alpha`)
 
 Widevine server URL
