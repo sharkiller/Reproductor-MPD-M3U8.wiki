@@ -20,7 +20,7 @@ domain2.com>https://example2.com/widevine
 El formato consta de un RegEx y un servidor de Widevine separados por el caracter `>`  
 `[RexEx]>[Servidor Widevine]`  
 
-El `RegEx` se utiliza para filtrar la aplicación del servidor Widevine personalizado.  
+El `RegEx` se utiliza para filtrar la URL del servidor Widevine personalizado.  
 
 ### 🔵 Ejemplo
 

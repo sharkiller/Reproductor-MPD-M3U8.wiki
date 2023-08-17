@@ -1,15 +1,15 @@
-# 🔴 Opciones del Reproductor
+# 🔴 Player Options
 
-### 🟢 Reproducir enlaces automáticamente
-Activar o desactivar la reproducción automática de enlaces .mdp / .m3u8 / .m3u
+### 🟢 Autoplay video links
+Enable or disable automatic playback of .mdp / .m3u8 / .m3u links
 
-### 🟢 Detectar streams de baja latencia
-Activar o desactivar la reproducción de streams en vivo con bajo delay.
+### 🟢 Detect low latency streams
+Enable or disable playback of live streams with low delay.
 
-### 🟢 Lenguaje predeterminado de audio
-Elegir el idioma del canal de audio predeterminado. Esta función depende de que los canales tengan correctamente catalogado el idioma de la pista de audio.
+### 🟢 Default audio language
+Choose the default audio channel language. This function depends on the channels having correctly cataloged audio track language.
 
-# 🔴 Formato de servidores Widevine personalizados
+# 🔴 Custom Widevine Server format
 
 ![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/29626af5-b03a-4897-a769-2b10e66bb66f)
 
@@ -17,44 +17,44 @@ Elegir el idioma del canal de audio predeterminado. Esta función depende de que
 domain1.com>https://example1.com/widevine
 domain2.com>https://example2.com/widevine
 ```
-El formato consta de un RegEx y un servidor de Widevine separados por el caracter `>`  
-`[RexEx]>[Servidor Widevine]`  
+The format consists of a RegEx and a Widevine server separated by the `>` character.  
+`[RexEx]>[Widevine Server]` character.
 
-El `RegEx` se utiliza para filtrar la aplicación del servidor Widevine personalizado.  
+The `RegEx` is used to filter the custom Widevine server URL.
 
-### 🔵 Ejemplo
+### 🔵 Example
 
-Teniendo una URL de video como la siguiente:  
-`https://video.server64.akamaized.com/testdevideo/manifest.mpd`  
+Having a video URL like the following:  
+`https://video.server64.akamaized.com/testvideo/manifest.mpd`  
 
-Uno puede crear un RegEx como el siguiente para validar la URL:  
+One can create a RegEx like the following to validate the URL:  
 `server[\d]+\.akamaized\.com.*\.mpd`  
 
-Fácilmente se puede ver si es un RegEx correcto con webs de validaciones de RegEx como el siguiente:  
+Easily, you can see if it is a correct RegEx with RegEx validation webs like the following one:  
 https://regex101.com/r/ygqIaw/1  
 
-_El reproductor ya valida el RegEx sin distinguir minúsculas o mayúsculas por lo que no es necesario agregar caracteres extras._
+_The player already validates the RegEx in a case-insensitive way, so there is no need to add extra characters._
 
-Ya teniendo el RegEx personalizado y la URL del servidor de Widevine solo hay que juntarlos en una sola línea y separados por el caracter `>`  
-`server[\d]+\.akamaized\.com.*\.mpd>https://servidorparaakamaized.com/de/widevine`  
+Once you have the custom RegEx and the URL of the Widevine server, you only have to join them in a single line separated by the `>` character.  
+`server[\d]+\.akamaized\.com.*\.mpd>https://serverforakamaized.com/widevine/license`  
 
 
 ***
 
 
-# 🔴 Formato de la lista de ClearKeys personalizadas
+# 🔴 Format of the custom ClearKeys list
 
 ![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/25d03b0f-f08b-4bbe-be69-be990f02b0d7)
 
-El formato es simple. Es un Objeto JSON con infinitas entradas ClearKey de `"key_id":"key"`  
+The format is simple. It is a JSON Object with infinite ClearKey entries of `"key_id":"key"`  
 
-### 🔵 Ejemplo
+### 🔵 Example
 
 ```JSON
 {
-	"11223344556677889900aabbccddeeff":"11223344556677889900aabbccddeeff",
-	"223344556677889900aabbccddeeff11":"223344556677889900aabbccddeeff11",
-	"deadbeefdeadbeefdeadbeefdeadbeef":"18675309186753091867530918675309",
-	"02030507011013017019023029031037":"03050701302303204201080425098033",
+    "11223344556677889900aabbccddeeff":"11223344556677889900aabbccddeeff",
+    "223344556677889900aabbccddeeff11":"223344556677889900aabbccddeeff11",
+    "deadbeefdeadbeefdeadbeefdeadbeef":"18675309186753091867530918675309",
+    "02030507011013017019023029031037":"03050701302303204201080425098033",
 }
 ```
