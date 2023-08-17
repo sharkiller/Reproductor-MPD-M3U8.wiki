@@ -1,1 +1,2 @@
-[Home](English)
+* [🇺🇸 English](Home)
+* [🇪🇸 Español](Español)
