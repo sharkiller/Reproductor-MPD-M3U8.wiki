@@ -1,12 +1,12 @@
 # 🔴 Clearkey
 
-### 🟢 Formato de parámetro: `&ck={cadena en base64}`
+### 🟢 URL parameter: `&ck={string in base64}`
 
-Ejemplo: `&ck=eyIwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZiI6ImZlZGNiYTk4NzY1NDMyMTBmZWRjYmE5ODc2NTQzMjEwIn0=`
+Example: `&ck=eyIwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZiI6ImZlZGNiYTk4NzY1NDMyMTBmZWRjYmE5ODc2NTQzMjEwIn0=`
 
-La cadena es un Base64 con la información clearkey:
+The string is a Base64 with the clearkey information:
 
-Formatos admitidos:
+Supported formats:
 
 `0123456789abcdef0123456789abcdef:fedcba9876543210fedcba9876543210`
 
@@ -16,54 +16,62 @@ Formatos admitidos:
 
 `{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"}],"type":"temporary"}`
 
-También se soporta keys multiples:
+Multiple keys are also supported:
 
 `{"0123456789abcdef0123456789abcdef":"fedcba9876543210fedcba9876543210", "fedcba9876543210fedcba9876543210":"0123456789abcdef0123456789abcdef"}`
 
 `{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},{"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}],"type":"temporary"}`
 
-URL que devuelve cualquiera de los formatos anteriores:
+URL that returns any of the above formats:
 
-`http://servidor-de-clearkey.com/canal1.php`
+`https://servidor-de-clearkey.com/channel1.php`
 
-# 🔴 Servidor Widevine
+If a valid format is not returned by the url then it make a `POST` to the same url with key ids data in [EME spec request format](https://w3c.github.io/encrypted-media/#clear-key-request-format):
 
-### 🟢 Formato de parámetro: `&wv={cadena en base64}`
+`{"kids":["ASNFZ4mrze8BI0VniavN7w","/ty6mHZUMhD+3LqYdlQyEA"],"type":"temporary"}`
 
-Ejemplo: `&wv=aHR0cHM6Ly9taS1zZXJ2aWRvci5jb20vd2lkZXZpbmU=`
+That need to respond with a valid [EME spec license format](https://w3c.github.io/encrypted-media/#clear-key-license-format):
 
-La cadena es un Base64 de la url del servidor de licencia widevine `https://mi-servidor.com/widevine`
+`{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},{"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}],"type":"temporary"}`
 
-# 🔴 Certificado Widevine
+# 🔴 Widevine Server
 
-### 🟢 Formato de parámetro: `&wvc={cadena en base64}`
+### 🟢 URL parameter: `&wv={string in base64}`
 
-Ejemplo: `&wvc=aHR0cHM6Ly9taS1zZXJ2aWRvci5jb20vd2lkZXZpbmUvY2VydGlmaWNhZG8=`
+Example: `&wv=aHR0cHM6Ly9taS1zZXJ2aWRvci5jb20vd2lkZXZpbmU=`
 
-La cadena es un Base64 de la url del certificado de licencia widevine `https://mi-servidor.com/widevine/certificado`
+The string is a Base64 of the url of the widevine license server `https://my-server.com/widevine`
 
-Algunos servidores widevine no permiten pedir el certificado en el mismo servicio, por lo que se requiere configurar la URL del certificado.
+# 🔴 Widevine Certificate
 
-# 🔴 Headers personalizados
+### 🟢 URL parameter: `&wvc={string in base64}`
 
-### 🟢 Formato de parámetro: `&headers={cadena en Base64}`
+Example: `&wvc=aHR0cHM6Ly9taS1zZXJ2aWRvci5jb20vd2lkZXZpbmUvY2VydGlmaWNhZG8=`
 
-Ejemplo: `&headers=eyJvcmlnaW4iOiJodHRwczovL215c2VydmVyLmNvbSIsInJlZmVyZXIiOiJodHRwczovL215c2VydmVyLmNvbS8ifQ==`
+The string is a Base64 of the url of the widevine license certificate `https://my-server.com/widevine/certificate`
 
-La cadena es un Base64 de la un JSON que incluye los header que se desean modificar `{"origin":"https://myserver.com","referer":"https://myserver.com/"}` 
+Some widevine servers do not allow you to request the certificate in the service itself, so you need to configure the certificate URL.
 
-Los headers más comunes a modificar son son `origin`, `referer`, `user-agent` o cualquier otro header que la URL del video necesite para reproducir.
+# 🔴 Custom Headers
 
-# 🔴 Título
+### 🟢 URL parameter: `&headers={string in Base64}`
 
-### 🟢 Formato de parámetro: `&title={cadena en texto}`
+Example: `&headers=eyJvcmlnaW4iOiJodHRwczovL215c2VydmVyLmNvbSIsInJlZmVyZXIiOiJodHRwczovL215c2VydmVyLmNvbS8ifQ==`
 
-Ejemplo: `&title=Canal en vivo`
+The string is a Base64 of the JSON that includes the header you want to modify `{"origin":"https://myserver.com","referer":"https://myserver.com/"}` 
 
-# 🔴 Imágen
+The most common headers to modify are `origin`, `referer`, `user-agent` or any other header that the video URL needs to play.
 
-### 🟢 Formato de parámetro: `&image={cadena en base64}`
+# 🔴 Title
 
-Ejemplo: `&image=aHR0cHM6Ly9kb21pbmlvMS5uZXQvbG9nb3MvY2FuYWwxLnBuZw==`
+### 🟢 URL parameter: `&title={Channel name}`
 
-La cadena es un Base64 de la URL de la imagen del logo del canal o video.
+Example: `&title=Chanel One`
+
+# 🔴 Image
+
+### 🟢 URL parameter: `&image={string in base64}`
+
+Example: `&image=aHR0cHM6Ly9kb21pbmlvMS5uZXQvbG9nb3MvY2FuYWwxLnBuZw==`
+
+The string is Base64 of the logo image url for the channel or video.

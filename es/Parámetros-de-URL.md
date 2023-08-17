@@ -26,6 +26,14 @@ URL que devuelve cualquiera de los formatos anteriores:
 
 `http://servidor-de-clearkey.com/canal1.php`
 
+Si la url no devuelve un formato válido, entonces realiza un `POST` a la misma url con datos de key ids en [formato de petición de acuerdo especificación EME](https://w3c.github.io/encrypted-media/#clear-key-request-format):
+
+`{"kids":["ASNFZ4mrze8BI0VniavN7w","/ty6mHZUMhD+3LqYdlQyEA"],"type":"temporary"}`
+
+Que necesitan responder con un [formato de licencia de acuerdo especificación EME](https://w3c.github.io/encrypted-media/#clear-key-license-format) válido:
+
+`{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},{"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}],"type":"temporary"}`
+
 # 🔴 Servidor Widevine
 
 ### 🟢 Formato de parámetro: `&wv={cadena en base64}`
@@ -52,7 +60,7 @@ Ejemplo: `&headers=eyJvcmlnaW4iOiJodHRwczovL215c2VydmVyLmNvbSIsInJlZmVyZXIiOiJod
 
 La cadena es un Base64 de la un JSON que incluye los header que se desean modificar `{"origin":"https://myserver.com","referer":"https://myserver.com/"}` 
 
-Los headers más comunes a modificar son son `origin`, `referer`, `user-agent` o cualquier otro header que la URL del video necesite para reproducir.
+Los headers más comunes a modificar son `origin`, `referer`, `user-agent` o cualquier otro header que la URL del video necesite para reproducir.
 
 # 🔴 Título
 
