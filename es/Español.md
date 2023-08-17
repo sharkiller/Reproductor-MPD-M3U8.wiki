@@ -11,3 +11,5 @@ Explicación de los parámetros de url que se pueden utilizar para reproducir lo
 # [Formato de Listas M3U](Formato-del-M3U)
 
 Explicación del formato admitido en las listas M3U
+
+# [Click here for the wiki in 🇺🇸 English](Home)

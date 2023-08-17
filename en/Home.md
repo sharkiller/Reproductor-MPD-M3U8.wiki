@@ -11,3 +11,5 @@ Full explanation of all valid url parameters that can be used to reproduce media
 # [M3U Format](M3U-format)
 
 Full explanation of all valid configurations for M3U lists.
+
+# [Click aquí para la wiki en 🇪🇸 Español](Español)
