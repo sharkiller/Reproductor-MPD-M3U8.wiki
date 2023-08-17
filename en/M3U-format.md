@@ -1,75 +1,75 @@
-# 🔴 Reproductor de listas M3U
+# 🔴 M3U list player
 ![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/fceeb2a4-ca08-44cb-8ff2-e64ea23ca614)
 ![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/97932264-affd-4d54-8806-56e45cdc6bde)
 
-# 🔴 Ejemplo con todas las opciones
+# 🔴 Example with all options
 ## 🟡 Clearkey
 ```
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=0123456789abcdef0123456789abcdef:fedcba9876543210fedcba9876543210
-#EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
-https://dominio1.com/live/canal1/manifest.mpd
+#EXTINF:-1 tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
+https://domain1.com/live/channel1/manifest.mpd
 ```
 ## 🟡 Widevine
 ```
 #KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://miserver.com/widevine
-#EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
-https://dominio1.com/live/canal1/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=https://myserver.com/widevine
+#EXTINF:-1 tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
+https://domain1.com/live/channel1/manifest.mpd
 ```
-## 🟡 Widevine con certificado separado
+## 🟡 Widevine with separate certificate
 ```
 #KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://miserver.com/widevine
-#KODIPROP:inputstream.adaptive.server_certificate=https://miserver.com/widevine/certificate
-#EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
-https://dominio1.com/live/canal1/manifest.mpd
+#KODIPROP:inputstream.adaptive.license_key=https://myserver.com/widevine
+#KODIPROP:inputstream.adaptive.server_certificate=https://myserver.com/widevine/certificate
+#EXTINF:-1 tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
+https://domain1.com/live/channel1/manifest.mpd
 ```
-## 🟡 Headers personalizados
+## 🟡 Customized headers
 ```
 #KODIPROP:inputstream.adaptive.stream_headers=origin=https://videoplayer.com
 #KODIPROP:inputstream.adaptive.stream_headers=referer=https://videoplayer.com/
 #KODIPROP:inputstream.adaptive.stream_headers=user-agent=Mi UserAgent Personalizado/137.0
-#EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
-https://dominio1.com/live/canal1/manifest.mpd
+#EXTINF:-1 tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
+https://domain1.com/live/channel1/manifest.mpd
 ```
 ```
 #EXTVLCOPT:http-origin=https://videoplayer.com
 #EXTVLCOPT:http-referrer=https://videoplayer.com/
-#EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
-https://dominio1.com/live/canal1/manifest.mpd
+#EXTINF:-1 tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
+https://domain1.com/live/channel1/manifest.mpd
 ```
 ## 🟡 Forzar formato del video
 ```
 #KODIPROP:inputstream.adaptive.file_type=mpd
-#EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
-https://dominio1.com/live/canal1.php
+#EXTINF:-1 tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
+https://domain1.com/live/channel1.php
 ```
 ## 🟡 Todas las opciones
 ```
 #KODIPROP:inputstream.adaptive.stream_headers=origin=https://videoplayer.com
 #KODIPROP:inputstream.adaptive.stream_headers=referer=https://videoplayer.com/
-#KODIPROP:inputstream.adaptive.stream_headers=user-agent=Mi UserAgent Personalizado/137.0
-#EXTVLCOPT:http-origin=https://videoplayer.com [OPCIONAL]
-#EXTVLCOPT:http-referrer=https://videoplayer.com/ [OPCIONAL]
-#EXTINF:-1 tvg-logo="http://dominio1.com/logos/canal1.png" group-title="Noticias",Canal 1
-https://dominio1.com/live/canal1/manifest.mpd
+#KODIPROP:inputstream.adaptive.stream_headers=user-agent=My Custom UserAgent/137.0
+#EXTVLCOPT:http-origin=https://videoplayer.com [OPTIONAL]
+#EXTVLCOPT:http-referrer=https://videoplayer.com/ [OPTIONAL]
+#EXTINF:-1 tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
+https://domain1.com/live/channel1/manifest.mpd
 ```
 
 ## 🟢 #KODIPROP:inputstream.adaptive.file_type=
-Cuando el enlace del video no termina en un formato reconocido, como por ejemplo `.php` o carece de extensión, es necesario asignar el formato correcto del contenido.
-Valores admitidos: `mpd`, `m3u8`  
+When the video link does not end in a recognized format, such as `.php` or lacks an extension, it is necessary to assign the correct format of the content.  
+Supported values: `mpd`, `m3u8`.  
 
 ## 🟢 #KODIPROP:inputstream.adaptive.stream_headers=
-Utilizado para listar los headers que uno desea modificar. Se puede usar múltiples veces para todos los headers necesarios.
-Formato `{header}={valor}`
+Used to list the headers you want to modify. Can be used multiple times for all headers needed.  
+Format `{header}={value}`.
 
 ## 🟢 #KODIPROP:inputstream.adaptive.license_type=
-Valores admitidos: `clearkey`, `org.w3.clearkey`, `widevine` y `com.widevine.alpha`
+Supported values: `clearkey`, `org.w3.clearkey`, `widevine` y `com.widevine.alpha`
 
 ## 🟢 #KODIPROP:inputstream.adaptive.license_key=
-### 🔵 Para Clearkey (`clearkey` y `org.w3.clearkey`)
-Formatos admitidos:
+### 🔵 For Clearkey (`clearkey` y `org.w3.clearkey`)
+Supported formats:
 
 `0123456789abcdef0123456789abcdef:fedcba9876543210fedcba9876543210`
 
@@ -79,42 +79,50 @@ Formatos admitidos:
 
 `{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"}],"type":"temporary"}`
 
-También se soporta keys multiples:
+Multiple keys are also supported:
 
 `{"0123456789abcdef0123456789abcdef":"fedcba9876543210fedcba9876543210", "fedcba9876543210fedcba9876543210":"0123456789abcdef0123456789abcdef"}`
 
 `{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},{"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}],"type":"temporary"}`
 
-URL que devuelve cualquiera de los formatos anteriores:
+URL that returns any of the above formats:
 
-`http://servidor-de-clearkey.com/canal1.php`
+`https://servidor-de-clearkey.com/channel1.php`
 
-### 🔵 Para Widevine (`widevine` y `com.widevine.alpha`)
+If a valid format is not returned by the url then it make a `POST` to the same url with key ids data in [EME spec request format](https://w3c.github.io/encrypted-media/#clear-key-request-format):
 
-URL del servidor de Widevine
+`{"kids":["ASNFZ4mrze8BI0VniavN7w","/ty6mHZUMhD+3LqYdlQyEA"],"type":"temporary"}`
 
-Ejemplo: `#KODIPROP:inputstream.adaptive.license_key=https://miserver.com/widevine`
+That need to respond with a valid [EME spec license format](https://w3c.github.io/encrypted-media/#clear-key-license-format):
+
+`{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},{"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}],"type":"temporary"}`
+
+### 🔵 For Widevine (`widevine` y `com.widevine.alpha`)
+
+Widevine server URL
+
+Example: `#KODIPROP:inputstream.adaptive.license_key=https://myserver.com/widevine`
 
 ## 🟢 #KODIPROP:inputstream.adaptive.server_certificate=
 
-Si el servidor de Widevine requiere una URL separada para obtener el certificado de encriptación se puede configurar con esta línea.
+If the Widevine server requires a separate URL to obtain the encryption certificate it can be configured with this line.
 
-Ejemplo: `#KODIPROP:inputstream.adaptive.server_certificate=https://miserver.com/widevine/certificate`
+Example: `#KODIPROP:inputstream.adaptive.server_certificate=https://myserver.com/widevine/certificate`
 
 ## 🟢 #EXTVLCOPT:http-origin/referrer
-Solo como compatibilidad. Es preferible usar `#KODIPROP:inputstream.adaptive.stream_headers=`
+For compatibility only. It is preferable to use `#KODIPROP:inputstream.adaptive.stream_headers=`
 
 ## 🟢 #EXTINF:-1
-Información del canal.
+Channel information.
 
 ### 🔵 tvg-logo
-URL del logo del canal para ser listado.
+URL of the channel logo to be used in the channel list.
 
 ### 🔵 group-title
-Nombre del grupo del canal.
+Name of the channel group.
 
-# 🔴 Parámetro de URL &ordenar
+# 🔴 URL parameter &m3u-order
 
-Si en la URL de la lista .m3u está presente el parámetro `&ordenar` los canales se ordenarán en el siguiente orden:
+If the `&m3u-order` parameter is present in the `.m3u` list URL, the channels will be sorted in the following order:
 
-Alfabéticamente por `group-title` y dentro de los mismos alfabéticamente por `nombre de canal`
+Alphabetically by `group-title` and inside them alphabetically by `channel name`.

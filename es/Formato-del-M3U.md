@@ -79,7 +79,7 @@ Formatos admitidos:
 
 `{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"}],"type":"temporary"}`
 
-También se soporta keys multiples:
+También se soporta keys múltiples:
 
 `{"0123456789abcdef0123456789abcdef":"fedcba9876543210fedcba9876543210", "fedcba9876543210fedcba9876543210":"0123456789abcdef0123456789abcdef"}`
 
@@ -88,6 +88,14 @@ También se soporta keys multiples:
 URL que devuelve cualquiera de los formatos anteriores:
 
 `http://servidor-de-clearkey.com/canal1.php`
+
+Si la url no devuelve un formato válido, entonces realiza un `POST` a la misma url con datos de key ids en [formato de petición de acuerdo especificación EME](https://w3c.github.io/encrypted-media/#clear-key-request-format):
+
+`{"kids":["ASNFZ4mrze8BI0VniavN7w","/ty6mHZUMhD+3LqYdlQyEA"],"type":"temporary"}`
+
+Que necesitan responder con un [formato de licencia de acuerdo especificación EME](https://w3c.github.io/encrypted-media/#clear-key-license-format) válido:
+
+`{"keys":[{"kty":"oct","k":"/ty6mHZUMhD+3LqYdlQyEA","kid":"ASNFZ4mrze8BI0VniavN7w"},{"kty":"oct","k":"ASNFZ4mrze8BI0VniavN7w","kid":"/ty6mHZUMhD+3LqYdlQyEA"}],"type":"temporary"}`
 
 ### 🔵 Para Widevine (`widevine` y `com.widevine.alpha`)
 
