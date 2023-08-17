@@ -1,13 +1,13 @@
 Help translate the extension: https://crowdin.com/project/reproductor-mpd [![Crowdin](https://badges.crowdin.net/reproductor-mpd/localized.svg)](https://crowdin.com/project/reproductor-mpd)
 
-# [Configuración](https://github.com/sharkiller/Reproductor-MPD-M3U8/wiki/Configuración)
+# [Configuration](../Configuration)
 
-Explicación de las opciones principales del reproductor. 
+Full explanation of all extension configs. 
 
-# [Parámetros de URL](https://github.com/sharkiller/Reproductor-MPD-M3U8/wiki/Parámetros-de-URL)
+# [URL parameters](../URL-parameters)
 
-Explicación de los parámetros de url que se pueden utilizar para reproducir los diferentes tipos de videos.
+Full explanation of all valid url parameters that can be used to reproduce media.
 
-# [Formato de Listas M3U](https://github.com/sharkiller/Reproductor-MPD-M3U8/wiki/Formato-del-M3U)
+# [M3U Format](../M3U-format)
 
-Explicación del formato admitido en las listas M3U
+Full explanation of all valid configurations for M3U lists.
