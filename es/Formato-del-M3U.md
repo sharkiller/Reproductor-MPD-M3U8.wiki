@@ -1,6 +1,6 @@
 # 🔴 Reproductor de listas M3U
-![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/fceeb2a4-ca08-44cb-8ff2-e64ea23ca614)
-![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/97932264-affd-4d54-8806-56e45cdc6bde)
+![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/5b210822-b939-4e99-be38-d861e28dc83e)
+![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/f157a267-27a2-42f6-9273-8eda44140080)
 
 # 🔴 #EXTM3U
 
