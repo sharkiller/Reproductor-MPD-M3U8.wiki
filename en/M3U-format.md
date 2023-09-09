@@ -2,7 +2,34 @@
 ![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/fceeb2a4-ca08-44cb-8ff2-e64ea23ca614)
 ![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/97932264-affd-4d54-8806-56e45cdc6bde)
 
-# 🔴 Example with all options
+# 🔴 #EXTM3U
+
+This header is required to be the first line on a M3U list.  
+
+It can contain one, all or none of the following tags in the same line separated by a space.
+
+## 🟡 tvg-url="{comma separated URLs}"
+
+This tag is used to list the URLs of the EPGs that will be used to display the programs on the channel list.  
+It can be one or multiple URLs separated by a comma.  
+The URL can return a raw XMLTV text or a compressed XMLTV gzip.
+
+Example: `tvg-url="https://domain1.com/epg1.xml,https://domain2.com/epg2.xml.gz"`
+
+## 🟡 player-buffer="{number in seconds}"
+
+This setting overwrite the global buffer for all channels in this playlist, even the buffer that is configured inside the channel manifest.  
+This is useful to fix channels that buffer constantly or never load, or to lower it to load the channel faster when the buffer is too big.  
+This can also be configured per channel.
+
+Example: `player-buffer="30"`
+
+
+## 🟣 Full example line
+
+`#EXTM3U player-buffer="20" tvg-url="https://domain1.com/epg1.xml,https://domain2.com/epg2.xml.gz"`
+
+# 🔴 Channel block examples with all options
 ## 🟡 Clearkey
 ```
 #KODIPROP:inputstream.adaptive.license_type=clearkey
@@ -39,20 +66,20 @@ https://domain1.com/live/channel1/manifest.mpd
 #EXTINF:-1 tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
 https://domain1.com/live/channel1/manifest.mpd
 ```
-## 🟡 Forzar formato del video
+## 🟡 Force video format
 ```
 #KODIPROP:inputstream.adaptive.file_type=mpd
 #EXTINF:-1 tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
 https://domain1.com/live/channel1.php
 ```
-## 🟡 Todas las opciones
+## 🟡 All options
 ```
 #KODIPROP:inputstream.adaptive.stream_headers=origin=https://videoplayer.com
 #KODIPROP:inputstream.adaptive.stream_headers=referer=https://videoplayer.com/
 #KODIPROP:inputstream.adaptive.stream_headers=user-agent=My Custom UserAgent/137.0
 #EXTVLCOPT:http-origin=https://videoplayer.com [OPTIONAL]
 #EXTVLCOPT:http-referrer=https://videoplayer.com/ [OPTIONAL]
-#EXTINF:-1 tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
+#EXTINF:-1 player-buffer="5" tvg-id="Channel1.us" tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1
 https://domain1.com/live/channel1/manifest.mpd
 ```
 
@@ -126,8 +153,9 @@ Example: `#KODIPROP:inputstream.adaptive.server_certificate=https://myserver.com
 ## 🟢 #EXTVLCOPT:http-origin/referrer
 For compatibility only. It is preferable to use `#KODIPROP:inputstream.adaptive.stream_headers=`
 
-## 🟢 #EXTINF:-1
-Channel information.
+## 🟢 #EXTINF:-1 {tags...},Channel name
+Channel information.  
+It can contain one or all the following tags in the same line separated by a space.
 
 ### 🔵 tvg-logo
 URL of the channel logo to be used in the channel list.
@@ -135,8 +163,25 @@ URL of the channel logo to be used in the channel list.
 ### 🔵 group-title
 Name of the channel group.
 
+### 🔵 tvg-id
+ID to link the channel to the EPG data.
+
+### 🔵 player-buffer
+A number in seconds to overwrite the default channel buffer.
+
+### 🟣 Line example with all tags
+`#EXTINF:-1 player-buffer="5" tvg-id="Channel1.us" tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1`
+
 # 🔴 URL parameter &m3u-order
 
 If the `&m3u-order` parameter is present in the `.m3u` list URL, the channels will be sorted in the following order:
 
 Alphabetically by `group-title` and inside them alphabetically by `channel name`.
+
+# 🔴 URL parameter &epg-disable
+
+If the `&epg-disable` parameter is present in the `.m3u` list URL the parser will ignore the EPGs even when global EPG setting is enabled in the extension.
+
+# 🔴 URL parameter &epg-enable
+
+If the `&epg-enable` parameter is present in the `.m3u` list URL the parser will generate the EPGs programming even when global EPG setting is disabled in the extension.
