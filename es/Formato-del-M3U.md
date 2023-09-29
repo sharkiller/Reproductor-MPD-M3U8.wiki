@@ -8,13 +8,13 @@ Este encabezado es obligatorio que sea la primera línea de una lista M3U.
 
 Puede contener una, todas o ninguno de los siguientes tags en la misma línea separados por un espacio.
 
-## 🟡 tvg-url="{URLs separadas por comas}"
+## 🟡 url-tvg="{URLs separadas por comas}"
 
 Este tag es usado para listar las URL de los EPG que van a ser usados para mostrar la programación en la lista de canales.  
 Puede ser una o múltiples URL separas por una coma.  
 La URL puede devolver un texto XMLTV o un texto comprimido con gzip de un XMLTV.
 
-Ejemplo: `tvg-url="https://domain1.com/epg1.xml,https://domain2.com/epg2.xml.gz"`
+Ejemplo: `url-tvg="https://domain1.com/epg1.xml,https://domain2.com/epg2.xml.gz"`
 
 ## 🟡 player-buffer="{numero en segundos}"
 
@@ -27,7 +27,7 @@ Ejemplo: `player-buffer="30"`
 
 ## 🟣 Ejemplo de línea completa
 
-`#EXTM3U player-buffer="20" tvg-url="https://domain1.com/epg1.xml,https://domain2.com/epg2.xml.gz"`
+`#EXTM3U player-buffer="20" url-tvg="https://domain1.com/epg1.xml,https://domain2.com/epg2.xml.gz"`
 
 # 🔴 Ejemplo de bloque de canal con todas las opciones
 ## 🟡 Clearkey

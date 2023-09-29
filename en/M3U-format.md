@@ -8,13 +8,13 @@ This header is required to be the first line on a M3U list.
 
 It can contain one, all or none of the following tags in the same line separated by a space.
 
-## 🟡 tvg-url="{comma separated URLs}"
+## 🟡 url-tvg="{comma separated URLs}"
 
 This tag is used to list the URLs of the EPGs that will be used to display the programs on the channel list.  
 It can be one or multiple URLs separated by a comma.  
 The URL can return a raw XMLTV text or a compressed XMLTV gzip.
 
-Example: `tvg-url="https://domain1.com/epg1.xml,https://domain2.com/epg2.xml.gz"`
+Example: `url-tvg="https://domain1.com/epg1.xml,https://domain2.com/epg2.xml.gz"`
 
 ## 🟡 player-buffer="{number in seconds}"
 
@@ -27,7 +27,7 @@ Example: `player-buffer="30"`
 
 ## 🟣 Full example line
 
-`#EXTM3U player-buffer="20" tvg-url="https://domain1.com/epg1.xml,https://domain2.com/epg2.xml.gz"`
+`#EXTM3U player-buffer="20" url-tvg="https://domain1.com/epg1.xml,https://domain2.com/epg2.xml.gz"`
 
 # 🔴 Channel block examples with all options
 ## 🟡 Clearkey
