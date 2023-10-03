@@ -2,8 +2,10 @@
 * ## [Configuration](Configuration)
 * ## [URL Parameters](URL-parameters)
 * ## [M3U Format](M3U-format)
+* ## [Embed in your page](Embed-player)
 
 # [🇪🇸 Español](Español)
 * ## [Configuración](Configuración)
 * ## [Parámetros de URL](Parámetros-de-URL)
 * ## [Formato del M3U](Formato-del-M3U)
+* ## [Insertar en tu página](Insertar-reproductor)
