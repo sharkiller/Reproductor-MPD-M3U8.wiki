@@ -2,7 +2,8 @@ Help translate the extension: https://crowdin.com/project/reproductor-mpd [![Cro
 
 ## [Click aquí para la wiki en 🇪🇸 Español](Español)
 
-# 📌 Remember to pin the extension to the taskbar for easy access to player settings
+# 📌 Remember to pin the extension to the taskbar for easy access to extension settings
+
 ![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/deb12072-8a91-429f-abf3-b70a95ee1833)
 
 # [🟢 Configuration](Configuration)
