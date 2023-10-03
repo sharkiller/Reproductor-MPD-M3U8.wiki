@@ -2,7 +2,8 @@ Ayuda a traducir la extensión en otros lenguajes: https://crowdin.com/project/r
 
 ## [Click here for the wiki in 🇺🇸 English](Home)
 
-# 📌 Recuerda fijar la extensión para acceso rápido a las opciones del reproductor
+## 📌 Recuerda fijar la extensión para acceso rápido a las opciones del reproductor
+
 ![image](https://github.com/sharkiller/Reproductor-MPD-M3U8/assets/712193/deb12072-8a91-429f-abf3-b70a95ee1833)
 
 # [🟢 Configuración](Configuración)
