@@ -34,12 +34,12 @@ isInstalled(
 Puedes generar un enlace directo adecuado utilizando el "Convertidor Clearkey" en la configuración de la extensión.
 
 ```html
-<iframe src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/pages/player.html#{LINK GENERADO EN CONVERTIDOR CLEARKEY}" width="1280" height="720"></iframe>
+<iframe allow="encrypted-media *; autoplay" src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/pages/player.html#{LINK GENERADO EN CONVERTIDOR CLEARKEY}" width="1280" height="720"></iframe>
 ```
 
 ### 🔵 Ejemplo
 ```html
-<iframe src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/pages/player.html#https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd" width="1280" height="720"></iframe>
+<iframe allow="encrypted-media *; autoplay" src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/pages/player.html#https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd" width="1280" height="720"></iframe>
 ```
 
 ## 🟢 IPTV Player
@@ -47,7 +47,7 @@ Puedes generar un enlace directo adecuado utilizando el "Convertidor Clearkey" e
 Puede insertar el reproductor IPTV de extensión con la lista m3u al final.
 
 ```html
-<iframe src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/iptv/player.html#{LINK A LA LISTA M3U}" width="1280" height="720"></iframe>
+<iframe allow="encrypted-media *; autoplay" src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/iptv/player.html#{LINK A LA LISTA M3U}" width="1280" height="720"></iframe>
 ```
 
 ### 🔵 Ejemplo
@@ -55,5 +55,5 @@ Puede insertar el reproductor IPTV de extensión con la lista m3u al final.
 Aquí un ejemplo con una lista de: https://github.com/iptv-org/iptv
 
 ```html
-<iframe src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/iptv/player.html#https://iptv-org.github.io/iptv/categories/animation.m3u" width="1280" height="720"></iframe>
+<iframe allow="encrypted-media *; autoplay" src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/iptv/player.html#https://iptv-org.github.io/iptv/categories/animation.m3u" width="1280" height="720"></iframe>
 ```

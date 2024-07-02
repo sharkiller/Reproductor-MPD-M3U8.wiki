@@ -34,13 +34,13 @@ isInstalled(
 You can generate a proper direct link using the "Clearkey Converter" in the extension settings.
 
 ```html
-<iframe src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/pages/player.html#{LINK GENERATED WITH CLEARKEY CONVERTER}" width="1280" height="720"></iframe>
+<iframe allow="encrypted-media *; autoplay" src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/pages/player.html#{LINK GENERATED WITH CLEARKEY CONVERTER}" width="1280" height="720"></iframe>
 ```
 
 ### 🔵 Example
 
 ```html
-<iframe src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/pages/player.html#https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd" width="1280" height="720"></iframe>
+<iframe allow="encrypted-media *; autoplay" src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/pages/player.html#https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd" width="1280" height="720"></iframe>
 ```
 
 ## 🟢 IPTV Player
@@ -48,7 +48,7 @@ You can generate a proper direct link using the "Clearkey Converter" in the exte
 You can link to extension IPTV player with the m3u list at the end.  
 
 ```html
-<iframe src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/iptv/player.html#{LINK TO M3U LIST}" width="1280" height="720"></iframe>
+<iframe allow="encrypted-media *; autoplay" src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/iptv/player.html#{LINK TO M3U LIST}" width="1280" height="720"></iframe>
 ```
 
 ### 🔵 Example
@@ -56,5 +56,5 @@ You can link to extension IPTV player with the m3u list at the end.
 Here is an example with a list from: https://github.com/iptv-org/iptv
 
 ```html
-<iframe src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/iptv/player.html#https://iptv-org.github.io/iptv/categories/animation.m3u" width="1280" height="720"></iframe>
+<iframe allow="encrypted-media *; autoplay" src="chrome-extension://opmeopcambhfimffbomjgemehjkbbmji/iptv/player.html#https://iptv-org.github.io/iptv/categories/animation.m3u" width="1280" height="720"></iframe>
 ```
