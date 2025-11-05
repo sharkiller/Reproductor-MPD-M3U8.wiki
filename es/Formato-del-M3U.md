@@ -157,20 +157,23 @@ Solo como compatibilidad. Es preferible usar `#KODIPROP:inputstream.adaptive.str
 Información del canal. 
 Puede contener uno o todos de los siguientes tags en la misma línea separados por una coma.
 
+### 🔵 tvg-id
+ID para vincular el canal con la información del EPG.
+
 ### 🔵 tvg-logo
 URL del logo del canal para ser listado.
 
+### 🔵 tvg-epgshift
+El valor debe ser un número decimal válido expresado en horas. `0.5` `1` `-2` `1.5` `-2.15`
+
 ### 🔵 group-title
 Nombre del grupo del canal.
-
-### 🔵 tvg-id
-ID para vincular el canal con la información del EPG.
 
 ### 🔵 player-buffer
 Un número en segundos para sobreescribir el búfer por defecto del canal.
 
 ### 🟣 Ejemplo de línea con todos los tags
-`#EXTINF:-1 player-buffer="5" tvg-id="Canal1.ar" tvg-logo="https://domain1.com/logos/channel1.png" group-title="Noticias",Canal 1`
+`#EXTINF:-1 player-buffer="5" tvg-id="Canal1.ar" tvg-logo="https://domain1.com/logos/channel1.png" tvg-epgshift="-1.5" group-title="Noticias",Canal 1`
 
 # 🔴 Parámetro de URL &ordenar
 

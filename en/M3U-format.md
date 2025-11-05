@@ -157,20 +157,23 @@ For compatibility only. It is preferable to use `#KODIPROP:inputstream.adaptive.
 Channel information.  
 It can contain one or all the following tags in the same line separated by a space.
 
+### 🔵 tvg-id
+ID to link the channel to the EPG data.
+
 ### 🔵 tvg-logo
 URL of the channel logo to be used in the channel list.
 
+### 🔵 tvg-epgshift
+The value should be a valid float number in hours. `0.5` `1` `-2` `1.5` `-2.15`
+
 ### 🔵 group-title
 Name of the channel group.
-
-### 🔵 tvg-id
-ID to link the channel to the EPG data.
 
 ### 🔵 player-buffer
 A number in seconds to overwrite the default channel buffer.
 
 ### 🟣 Line example with all tags
-`#EXTINF:-1 player-buffer="5" tvg-id="Channel1.us" tvg-logo="https://domain1.com/logos/channel1.png" group-title="News",Channel 1`
+`#EXTINF:-1 player-buffer="5" tvg-id="Channel1.us" tvg-logo="https://domain1.com/logos/channel1.png" tvg-epgshift="-1.5" group-title="News",Channel 1`
 
 # 🔴 URL parameter &m3u-order
 
