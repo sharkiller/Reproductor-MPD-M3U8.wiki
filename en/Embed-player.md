@@ -36,7 +36,7 @@ https://www.npmjs.com/package/videoplayer-extension
             // Example
             const extension_url = new URL(direct_player_url);
 
-            const media_url = new URL('https://livesim.dashif.org/livesim/chunkdur_1/ato_7/testpic4_8s/Manifest.mpd');
+            const media_url = new URL('https://livesim.dashif.org/livesim2/testpic4_8s/Manifest.mpd');
             media_url.searchParams.set('title', 'Stream Test Example');
             // HTTP Headers example
             media_url.searchParams.set('headers', btoa(JSON.stringify({
